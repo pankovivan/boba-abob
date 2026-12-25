@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Боба и Абоб · Сугроб на двоих</title>
+<meta name="description" content="Семейный мультсериал о снеговике Бобе и снежке Абобе. Истории из волшебного леса, герои и календарь серий.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/abob.webp">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 2.5L21 10Q24 12 21 14L8 21.5Q5 23 5 20Z" fill="currentColor"/></symbol>
+<symbol id="snow" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path id="arm" d="M20 2V38M15 6L20 11 25 6M15 34L20 29 25 34"/><use href="#arm" transform="rotate(60 20 20)"/><use href="#arm" transform="rotate(120 20 20)"/></g></symbol>
+</defs></svg>
+<header id="top">
+<nav>
+<button class="menu" aria-expanded="false" aria-controls="links">☰ Меню</button>
+<div id="links"><a href="#episodes">Серии</a><a href="#friends">Герои</a><a href="#story">О сериале</a><a href="#dates">Календарь</a><a href="#family">Родителям</a></div>
+<button id="favorites"><svg><use href="#heart"/></svg>Избранное</button>
+</nav>
+<div class="scene">
+<div class="brand"><h1><img src="assets/logo.webp" alt="Боба и Абоб. Сугроб на двоих"></h1>
+<a class="cta" href="#episodes"><svg><use href="#play"/></svg>Смотреть серии</a></div>
+<img class="bo" src="assets/boba.webp" alt="Боба машет веточкой">
+<img class="ab" src="assets/abob.webp" alt="Абоб подпрыгнул навстречу Бобе">
+<svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8Q54 6 64 34L93 38Q99 40 75 60L78 89Q77 94 50 77L22 90Q18 90 25 60L5 39Q5 35 36 34Z" fill="#fff29c" stroke="#ffb637" stroke-width="5" stroke-linejoin="round"/></svg>
+</div>
+<svg class="wave" preserveAspectRatio="none" viewBox="0 0 1440 90" aria-hidden="true"><path fill="#e0efff" d="M0 25Q210 -5 430 44T890 49T1440 16V90H0Z"/><path fill="#f5faff" d="M0 37C250 -24 380 102 755 51S1100 82 1440 21V90H0Z"/></svg>
+</header>
+<main>
+<section id="episodes">
+<div class="row"><h2><svg><use href="#snow"/></svg>Серии</h2>
+<div id="filters"><button aria-pressed="true">Все</button><button aria-pressed="false">Сезон 1</button><button aria-pressed="false">Спецвыпуски</button></div></div>
+<div id="cards" class="grid" aria-live="polite"></div>
+<div id="plans"><h3>В планах</h3><div id="upcoming" class="grid"></div></div>
+</section>
+<section id="friends"><h2><svg><use href="#snow"/></svg>Герои</h2>
+<div class="grid">
+<article><img loading="lazy" src="assets/boba2.webp" alt=""><h3>Боба</h3>Снеговик в красном шарфе. Может полдня мастерить штуковину, которая сэкономит две секунды. А если ошибся, первым делом поправит шарф.<blockquote>«Я всё предусмотрел. Почти».</blockquote></article>
+<article><img loading="lazy" src="assets/abob2.webp" alt=""><h3>Абоб</h3>Снежок с оранжевым помпоном. Хочет, чтобы ему доверили настоящее дело. Если помпон качнулся, Абоб уже что-то придумал.<blockquote>«Боб, а дверь ещё вырастет?»</blockquote></article>
+<article class="neighbor"><img loading="lazy" src="assets/frosya.webp" alt="Белка в зелёной косынке"><h3>Белка Фрося</h3>Тук-тук, пауза и мягкий удар хвостом. Это Фрося пришла помочь с уборкой! А у самой в дупле тесно. Как выбросить старый совок, если им она расчистила первую дорожку к друзьям?
+<a href="#ep05">05 · Всё по местам ↑</a></article>
+<article class="neighbor"><img loading="lazy" src="assets/hare.webp" alt="Заяц с кочаном капусты"><h3>Заяц</h3>Сначала в окне появляется одно ухо, потом второе. Заяц пришёл меняться! Пока Боба думает, хватит ли ему одного кочана капусты, Заяц уже катит целую тележку.
+<a href="#ep06">06 · Нос напрокат ↑</a></article>
+</div></section>
+<section class="grid" id="story"><div><h2>Сугроб на двоих</h2>
+<p>В волшебном лесу, за маленькой калиткой, стоит дом с синей дверью. Там живут как братья два друга, Боба и Абоб.</p>
+<p>Вот только ручка у двери одна, а друзья разного роста. Боба предлагает подождать, пока Абоб подрастёт. Абоб поглядывает на снежную горку. Кажется, есть способ побыстрее…</p>
+<button class="soft" id="change">Что изменилось у двери?</button></div>
+<img id="house" loading="lazy" src="assets/home.webp" alt="Дом с одной ручкой на синей двери"></section>
+<section id="dates"><h2><svg><use href="#snow"/></svg>Календарь выхода</h2><div id="schedule"></div></section>
+<section class="grid" id="family"><img loading="lazy" src="assets/secret.webp" alt="Друзья открывают волшебный сундучок">
+<div><h2>Родителям</h2><p>Короткие истории для детей 5–15 лет и всей семьи. Каждую можно смотреть отдельно.</p>
+<details open><summary>Обсудите после пилота</summary>Зачем Абобу свой ключ? Как показать другу, что ему доверяешь? Поищите вместе в домике вещь, которая теперь есть у каждого.</details>
+<details><summary>Игра «Моя половина»</summary>Положите шарф поперёк стола и разложите несколько игрушек. Как разделить уборку, если все игрушки оказались на одной стороне?</details>
+<details><summary>Как работает избранное</summary>Нажмите сердечко на обложке. Выбор хранится в этом браузере. Чтобы убрать серию, нажмите сердечко ещё раз. Внешний плеер загружается только при запуске серии.</details></div></section>
+</main>
+<footer>Боба и Абоб · Сугроб на двоих <a href="#top">Наверх ↑</a></footer>
+<dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button aria-label="Закрыть" id="close">×</button></div><div id="screen"></div><a id="fallback" target="_blank" rel="noopener"></a></dialog>
+<script src="episodes.js"></script>
+<script src="app.js"></script>
+</body></html>
