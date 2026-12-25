@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Боба и Абоб · Сугроб на двоих</title>
-<meta name="description" content="Семейный мультсериал о снеговике Бобе и снежке Абобе. Истории из волшебного леса, герои и календарь серий.">
+<meta name="description" content="Семейный мультсериал о снеговике Бобе и снежке Абобе. Истории из волшебного леса, герои и серии.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/abob.webp">
 <body>
@@ -15,7 +15,7 @@
 <header id="top">
 <nav>
 <button class="menu" aria-expanded="false" aria-controls="links">☰ Меню</button>
-<div id="links"><a href="#episodes">Серии</a><a href="#friends">Герои</a><a href="#story">О сериале</a><a href="#dates">Календарь</a><a href="#family">Родителям</a></div>
+<div id="links"><a href="#episodes">Серии</a><a href="#friends">Герои</a><a href="#story">О сериале</a><a href="#family">Родителям</a></div>
 <button id="favorites"><svg><use href="#heart"/></svg>Избранное</button>
 </nav>
 <div class="scene">
@@ -35,6 +35,7 @@
 <div id="plans"><h3>В планах</h3><div id="upcoming" class="grid"></div></div>
 </section>
 <section id="friends"><h2><svg><use href="#snow"/></svg>Герои</h2>
+<img class="group-picture" loading="lazy" src="assets/friends.png" alt="Фрося, Боба, Абоб и Заяц с капустой у домика с синей дверью">
 <div class="grid">
 <article><img loading="lazy" src="assets/boba2.webp" alt=""><h3>Боба</h3>Снеговик в красном шарфе. Может полдня мастерить штуковину, которая сэкономит две секунды. А если ошибся, первым делом поправит шарф.<blockquote>«Я всё предусмотрел. Почти».</blockquote></article>
 <article><img loading="lazy" src="assets/abob2.webp" alt=""><h3>Абоб</h3>Снежок с оранжевым помпоном. Хочет, чтобы ему доверили настоящее дело. Если помпон качнулся, Абоб уже что-то придумал.<blockquote>«Боб, а дверь ещё вырастет?»</blockquote></article>
@@ -48,12 +49,11 @@
 <p>Вот только ручка у двери одна, а друзья разного роста. Боба предлагает подождать, пока Абоб подрастёт. Абоб поглядывает на снежную горку. Кажется, есть способ побыстрее…</p>
 <button class="soft" id="change">Что изменилось у двери?</button></div>
 <img id="house" loading="lazy" src="assets/home.webp" alt="Дом с одной ручкой на синей двери"></section>
-<section id="dates"><h2><svg><use href="#snow"/></svg>Календарь выхода</h2><div id="schedule"></div></section>
 <section class="grid" id="family"><img loading="lazy" src="assets/secret.webp" alt="Друзья открывают волшебный сундучок">
 <div><h2>Родителям</h2><p>Короткие истории для детей 5–15 лет и всей семьи. Каждую можно смотреть отдельно.</p>
 <details open><summary>Обсудите после пилота</summary>Зачем Абобу свой ключ? Как показать другу, что ему доверяешь? Поищите вместе в домике вещь, которая теперь есть у каждого.</details>
 <details><summary>Игра «Моя половина»</summary>Положите шарф поперёк стола и разложите несколько игрушек. Как разделить уборку, если все игрушки оказались на одной стороне?</details>
-<details><summary>Как работает избранное</summary>Нажмите сердечко на обложке. Выбор хранится в этом браузере. Чтобы убрать серию, нажмите сердечко ещё раз. Внешний плеер загружается только при запуске серии.</details></div></section>
+<details><summary>Как работает избранное</summary>Нажмите сердечко на обложке. Выбор хранится в этом браузере. Чтобы убрать серию, нажмите сердечко ещё раз. Видео загружается только при запуске серии.</details></div></section>
 </main>
 <footer>Боба и Абоб · Сугроб на двоих <a href="#top">Наверх ↑</a></footer>
 <dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button aria-label="Закрыть" id="close">×</button></div><div id="screen"></div><a id="fallback" target="_blank" rel="noopener"></a></dialog>
