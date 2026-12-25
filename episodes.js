@@ -3,7 +3,7 @@
 const episodes = [
  {id:'pilot', title:'Кто тут старший?', group:1, label:'01 · Пилот', cover:'door', time:'0:35',
   text:'Как дорасти до дверной ручки за один спуск с горки?',
-  status:'released', date:'', file:'assets/pilot-v9.mp4', portrait:true},
+  status:'released', date:'', file:'assets/pilot-v10.mp4', portrait:true},
  ...[
   ['02','Моя половина','Боба делит комнату шарфом. А на чьей половине окажется весь беспорядок?'],
   ['03','Ещё пять минут','Абоб ещё спит, а у Бобы в животе уже звонит будильник. Как его выключить?'],
@@ -18,9 +18,9 @@ const episodes = [
    id:'ep'+number, title, text, group:1, label:'Серия '+number, cover:'ep'+number,
    status:'planned', date:'', embed:'', watch:'', ...updates
  })),
- {id:'special', title:'Новогоднее чудо 2027', group:2, label:'Спецвыпуск', cover:'star',
+ {id:'special', title:'Новогоднее чудо 2027', group:2, label:'Спецвыпуск', cover:'star', time:'1:00',
   text:'С неба упала звезда. Как вернуть её на ёлку?',
-  status:'planned', date:'', embed:'', watch:''}
+  status:'released', date:'', file:'assets/special-v6.mp4', portrait:false}
 ]
 
 
