@@ -1,0 +1,79 @@
+.actions{display:grid;justify-items:center;gap:15px;z-index:1;flex:none}
+#visit,#bar button,.shortcuts button,.sheet button,.sheet a,.door-label{
+ background:#fff6d9;color:#193462;border-radius:32px;box-shadow:0 4px #daa14d,0 6px 14px #041a4866;
+ padding:10px 18px;min-height:44px;line-height:1.25;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#visit{font-size:clamp(16px,1.3vw,21px);white-space:nowrap;background:#ffe379}
+#visit svg{width:21px}
+.brand{gap:2%}
+.brand h1{min-height:0;height:calc(100% - 140px)}
+@media(max-width:660px){
+ header{height:clamp(655px,169vw,825px)}
+ .brand h1{height:36%}
+ .brand{height:83%}
+ .bo{bottom:25%;height:31%}.ab{bottom:26%;height:20%}
+}
+html:has(#world[open]){overflow:hidden}
+#world{border-radius:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#0b244e;isolation:isolate;font-size:clamp(16px,2vw,21px);overscroll-behavior:contain}
+#world[open]{display:flex;flex-direction:column}
+#world:before{content:"";position:fixed;inset:-30px;background:var(--scene) center/cover;filter:blur(20px) brightness(.56);z-index:-1}
+#world button{touch-action:manipulation}
+#bar{position:fixed;top:max(12px,env(safe-area-inset-top));left:3%;right:3%;display:flex;justify-content:space-between;z-index:4;pointer-events:none}
+#bar button{pointer-events:auto;font-size:16px;background:#0d295bea;color:white;box-shadow:0 2px 9px #07183d55;border:1px solid #ffffff75}
+#sound svg{fill:currentColor}
+#place{margin:auto;width:100%;display:grid;justify-items:center}
+.stage{width:min(100%,150dvh);aspect-ratio:1.5;background:var(--scene) center/100% 100%;position:relative;overflow:hidden;box-shadow:0 0 60px #00153e99}
+.room{width:min(100%,177.68dvh);aspect-ratio:1672/941}
+#world .spot{position:absolute;display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:25%;transform:translate(-50%,-50%);color:white}
+.spot:hover,.spot:focus-visible{background:#ffea871c;box-shadow:inset 0 0 24px #fff59488}
+.spot img{position:absolute;width:100%;bottom:0;filter:drop-shadow(0 6px 4px #54180370)}
+.spot.abob img{transform:scaleX(-1)}
+.pin:after{content:"";width:clamp(12px,1.5vw,20px);aspect-ratio:1;border:3px solid white;border-radius:50%;background:#ffc52f;box-shadow:0 0 0 6px #fff9a762,0 0 16px #ffa615;animation:shine 2s infinite alternate}
+.door-label{background:#ffdc66;font-size:clamp(14px,2vw,23px);white-space:nowrap;padding:7px 16px;animation:shine 2s infinite alternate}
+.glow{position:absolute;left:16%;top:18%;width:20%;height:32%;background:radial-gradient(#ffe86599,transparent 70%);animation:shine 2.5s infinite alternate;pointer-events:none}
+.flake{position:absolute;top:-5%;border-radius:50%;background:white;box-shadow:0 0 5px white;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(6vw,110vh)}}
+@keyframes shine{from{filter:brightness(.93)}to{filter:brightness(1.2) drop-shadow(0 0 10px #ffd053)}}
+#speech{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 22px;background:#fff9e9;color:#17386a;text-align:center;border-radius:24px;box-shadow:0 5px 18px #10164266;font-weight:900;pointer-events:none}
+#speech:empty,.shortcuts{display:none}
+.sheet{width:min(620px,94%);margin:78px auto 36px;background:#fff9e9;color:#17386a;border-radius:28px;padding:clamp(14px,3vw,28px);text-align:center;box-shadow:0 10px 32px #06163677}
+.sheet h2{justify-content:center;font-size:clamp(24px,4vw,34px);margin:0 0 16px;line-height:1.2}
+.sheet button,.sheet a{background:#ffdc6c;margin:5px;font-size:17px}
+.sheet button[aria-pressed=true]{outline:3px solid #215798;outline-offset:1px}
+.sheet .choice{width:96%;border-radius:18px;text-align:left;justify-content:flex-start;gap:16px;background:#ffebae}
+.choice img{width:28%;aspect-ratio:1.5;object-fit:cover;border-radius:12px}
+.sheet .book{width:100%;max-height:44dvh;object-fit:contain;border-radius:16px}
+.sheet .comic{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:16px}
+.comic img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;border:3px solid #18355c;border-radius:8px}
+.sheet .palette button{width:44px;border:2px solid white;box-shadow:0 2px 4px #1235}
+.sheet svg,.sheet canvas{width:100%;height:auto;display:block;border-radius:18px;background:white}
+.sheet svg{max-height:46dvh;stroke:#173561;stroke-width:3;stroke-linejoin:round;cursor:pointer}
+.sheet canvas{touch-action:none;background:#4072af url(assets/hill.webp) center/cover}
+@media(max-aspect-ratio:1/1){
+ #place{padding:76px 0 24px}
+ .stage{border-radius:20px}
+ .shortcuts{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;width:min(92%,520px);margin-top:22px}
+ .shortcuts button{font-size:16px;padding:9px 4px}
+ .shortcuts button:first-child:last-child{grid-column:1/-1;background:#ffdc66}
+ .sheet{margin:0 auto}
+ #speech{bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.glow,.pin:after,.door-label{animation:none}}
+.sheet svg{fill:white}
+@media(max-aspect-ratio:1/1){
+ #world:has(.stage:not(.room)):before{background:linear-gradient(#09265922,#06184399),url(assets/hill.webp) 62% center/cover;filter:none}
+ #place:has(.stage):before{content:"Волшебный лес";font-size:clamp(25px,7vw,42px);font-weight:1000;text-shadow:0 3px 4px #142449;margin-bottom:16px}
+ #place:has(.room):before{content:"В гостях у друзей"}
+ .stage{border:3px solid #fff2cc}
+ .shortcuts button{background:#fff4cf}
+}
+@media(max-height:450px) and (orientation:landscape){
+ .sheet{margin:12px auto;width:60%}
+ .sheet canvas{width:min(100%,70dvh);margin:auto}
+ .sheet h2{font-size:20px;margin-bottom:6px}
+ .sheet p{margin:6px 0}
+}
+.hare-heart{position:absolute;top:15%;left:0;color:#ff5257;font-size:clamp(32px,6vw,80px);line-height:1;text-shadow:0 2px 4px #723626;-webkit-text-stroke:2px #fff5cf;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .hare-heart{animation:hare-love 1.2s ease-out forwards}
+ @keyframes hare-love{from{transform:translateY(80%) scale(.4)}65%{opacity:1}to{transform:translateY(-40%) scale(1.2);opacity:0}}
+}

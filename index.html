@@ -5,6 +5,7 @@
 <title>Боба и Абоб · Сугроб на двоих</title>
 <meta name="description" content="Семейный мультсериал о снеговике Бобе и снежке Абобе. Истории из волшебного леса, герои и серии.">
 <link rel="stylesheet" href="style.css?v=c66f424e7bc7dcd9">
+<link rel="stylesheet" href="forest.css?v=eeb6ca2a59ce00c2">
 <link rel="icon" href="assets/abob.webp">
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,7 +21,8 @@
 </nav>
 <div class="scene">
 <div class="brand"><h1><img src="assets/logo.webp" alt="Боба и Абоб. Сугроб на двоих"></h1>
-<a class="cta" href="#episodes"><svg><use href="#play"/></svg>Смотреть серии</a></div>
+<div class="actions"><a class="cta" href="#episodes"><svg><use href="#play"/></svg>Смотреть серии</a>
+<button id="visit" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#snow"/></svg>В гости к Бобе и Абобу</button></div></div>
 <img class="bo" src="assets/boba.webp" alt="Боба машет веточкой">
 <img class="ab" src="assets/abob.webp" alt="Абоб подпрыгнул навстречу Бобе">
 <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8Q54 6 64 34L93 38Q99 40 75 60L78 89Q77 94 50 77L22 90Q18 90 25 60L5 39Q5 35 36 34Z" fill="#fff29c" stroke="#ffb637" stroke-width="5" stroke-linejoin="round"/></svg>
@@ -59,4 +61,10 @@
 <dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button aria-label="Закрыть" id="close">×</button></div><div id="screen"></div><a id="fallback" target="_blank" rel="noopener"></a></dialog>
 <script src="episodes.js?v=cc05bae19b1f75c4"></script>
 <script src="app.js?v=7958f01f45d14ec3"></script>
+<dialog id="world" aria-label="Волшебный лес">
+<div id="bar"><button id="back"></button><button id="sound"></button></div>
+<div id="place"></div>
+<div id="speech" role="status"></div>
+</dialog>
+<script src="forest.js?v=f7d2b8fc4bdf1a9a"></script>
 </body></html>
