@@ -237,3 +237,42 @@ body{font-size:17px}
  .formats small{font-size:13px}
  .install h3{font-size:25px}
 }
+
+/* Снежный клуб */
+#links a[href="#club"]{color:#ffde76}
+@media(min-width:821px){
+ #links{gap:clamp(12px,2.1vw,34px);font-size:clamp(15px,1.65vw,19px);white-space:nowrap}
+}
+@media(min-width:821px) and (max-width:1020px){
+ #links{gap:1.35vw}
+ #favorites{padding:8px 12px;gap:6px;font-size:15px}
+}
+.club-panel{background:linear-gradient(180deg,#09226382,#0a2358da),url(assets/hill.webp) center/cover;border-radius:32px;padding:clamp(20px,3vw,40px)}
+#club-title{justify-content:center;color:white;text-shadow:0 3px 4px #102852}
+#club-title svg{color:#ffda64}
+.club-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+.club-links a{display:flex;flex-direction:column;border:4px solid #fff;border-radius:23px;overflow:hidden;background:#fff9ea;box-shadow:0 6px #08204d88}
+.club-links a:hover{transform:translateY(-3px)}
+.club-links a:focus-visible{outline-color:#ffdb6b}
+.club-links img{width:100%;aspect-ratio:1.65;object-fit:cover}
+.club-links a>div{display:flex;flex-direction:column;flex:1;padding:19px;align-items:flex-start}
+.club-links h3{font-size:clamp(21px,2vw,27px);margin:0}
+.club-links p{font-weight:650;font-size:16px;margin:10px 0 18px}
+.club-links span{margin-top:auto;border-radius:30px;background:#ffdc6c;padding:10px 15px;line-height:1.3;font-size:16px}
+@media(max-width:870px){
+ .club-links{grid-template-columns:1fr;gap:16px}
+ .club-links a{flex-direction:row}
+ .club-links img{width:33%;min-width:0;aspect-ratio:auto}
+ .club-links a>div{padding:14px}
+ .club-links p{margin:6px 0 12px}
+}
+@media(max-width:535px){
+ .club-panel{padding:22px 12px;border-radius:24px}
+ #club-title{font-size:clamp(24px,7vw,32px);margin-bottom:18px;gap:8px}
+ .club-links a{border-width:3px;display:grid;grid-template-columns:30% 1fr}
+ .club-links img{width:100%;height:100%;object-position:45% center}
+ .club-links a>div{padding:12px 10px}
+ .club-links h3{font-size:20px}
+ .club-links p{font-size:14px;line-height:1.35}
+ .club-links span{font-size:14px;padding:8px 10px}
+}
