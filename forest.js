@@ -53,7 +53,7 @@
   wallpaperPanel.removeAttribute('id')
   wallpaperPanel.querySelector('button').removeAttribute('id')
   wallpaperPanel.className = 'room-wallpapers'
-  const parents = {activity:'club', room:'forest', story:'shelf', comic:'shelf'}
+  const parents = {activity:'club', room:'forest', story:'shelf', comic:'shelf', issue:'shelf'}
   function back() {
     if (view === 'forest') world.close()
     else go(parents[view] || 'room')
@@ -155,9 +155,10 @@
     stop = () => {}
     say('')
     view = id
+    world.classList.remove('reading-issue')
     world.classList.toggle('playing-club',id==='activity')
     world.style.setProperty('--scene','url(assets/'+(id==='forest'?'forest':'room')+'.webp)')
-    $('#back').textContent = '← '+({forest:'На сайт',room:'В лес',activity:'В клуб',story:'К книгам',comic:'К книгам'}[id]||'В домик')
+    $('#back').textContent = '← '+({forest:'На сайт',room:'В лес',activity:'В клуб',story:'К книгам',comic:'К книгам',issue:'К книгам'}[id]||'В домик')
     $('#back').focus({preventScroll:true})
     if (id==='forest'||id==='room') scene(id==='forest')
     else if(id==='wallpapers'){
@@ -172,6 +173,26 @@
           video.load()
         }
       }
+    }
+    else if(id==='issue'){
+      const reader = document.createElement('iframe')
+      reader.title = 'Комикс «Капуста на взлёте!»'
+      reader.className = 'issue-reader'
+      reader.onload = () => {
+        if(!reader.isConnected) return
+        const home = reader.contentDocument?.getElementById('home')
+        if(!home) return
+        home.textContent = '← К книгам'
+        home.onclick = event => {
+          event.preventDefault()
+          back()
+          place.querySelector('.issue-choice').focus()
+        }
+        world.classList.add('reading-issue')
+        reader.contentWindow.focus()
+      }
+      reader.src = $('#read-issue').href
+      place.replaceChildren(reader)
     }
     else if(id==='activity'){
       const frame=document.createElement('iframe')
@@ -200,11 +221,11 @@
       }
       if(id==='shelf') {
         button(sheet,'Сказка «Фонарик для снежинки»',()=>go('story'),'choice')
-        const issue=document.createElement('a')
-        issue.className='choice'
-        issue.href='comic-01.html'
-        issue.textContent='Комикс № 1 «Капуста на взлёте!»'
-        sheet.append(issue)
+        const issue = button(sheet,'Комикс № 1 «Капуста на взлёте!»',()=>go('issue'),'choice issue-choice')
+        const cover = new Image()
+        cover.src = $('#comic .issue img').src
+        cover.alt = ''
+        issue.prepend(cover)
         button(sheet,'Комикс «Чей след?»',()=>go('comic'),'choice')
       }
       if(id==='story') story(sheet)
