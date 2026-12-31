@@ -153,17 +153,7 @@ body{font-size:17px}
  .start{font-size:16px;padding:11px 15px;left:10px;bottom:10px}
 }
 
-@media(min-width:601px){
- #upcoming #tickets{grid-column:1/-1;display:grid;grid-template-columns:34% 1fr;align-items:center}
- #upcoming #tickets .cover{height:100%;aspect-ratio:1.25;min-height:248px}
- #upcoming #tickets img{position:absolute;inset:0;object-position:50% 60%}
- #upcoming #tickets .copy{padding:36px clamp(24px,4vw,58px);font-size:clamp(17px,1.6vw,21px)}
- #upcoming #tickets h3{font-size:clamp(26px,2.6vw,36px)}
- #upcoming #tickets .fav{right:calc(66% + 12px)}
-}
-@media(max-width:600px){
- #upcoming #tickets .tag{font-size:11px;left:4px;padding-inline:5px}
-}
+#tickets .cover img{object-position:50% 60%}
 #cards .season,#cards .season:only-child{display:grid;grid-template-columns:37% 1fr;align-items:stretch;min-height:256px}
 #cards .season:only-child{grid-column:auto}
 #cards .season .cover{position:static;aspect-ratio:auto;min-height:100%;display:flex;align-items:stretch}

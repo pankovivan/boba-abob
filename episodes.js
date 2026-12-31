@@ -18,8 +18,8 @@ const episodes = [
  {id:'special', title:'Новогоднее чудо 2027', group:2, label:'Спецвыпуск', cover:'star', time:'1:00',
   text:'С неба упала звезда. Как вернуть её на ёлку?',
   status:'released', date:'', file:'assets/special-v6.mp4', portrait:false},
- {id:'tickets', title:'Два билета в первый ряд', group:2, label:'Спецвыпуск', cover:'tickets',
+ {id:'tickets', title:'Два билета в первый ряд', group:2, label:'Спецвыпуск', cover:'tickets', time:'1:30',
   text:'Девочка заболела перед новогодним спектаклем. Боба и Абоб открывают театр прямо у неё на подоконнике. Но почему у зайца вместо ушей ботинки?',
-  status:'planned', date:''}
+  status:'released', date:'', file:'assets/tickets.mp4', portrait:true}
 ]
 const coverPath = e => e.image || 'assets/'+e.cover+'.webp'
