@@ -86,7 +86,13 @@ p{font-size:13px;margin:15px auto 0;max-width:320px}
 .club-return:focus-visible{outline:3px solid #ec343f;outline-offset:4px}
 </style>
 <a class="club-return" href="../index.html#club">← В Снежный клуб</a>
-<script>if(location.protocol!=='file:')document.querySelector('.club-return').href='../#club'</script>
+<script>
+if(window.self!==window.top && new URLSearchParams(location.search).get('from')==='room'){
+ document.querySelector('.club-return').remove()
+}else if(location.protocol!=='file:'){
+ document.querySelector('.club-return').href='../#club'
+}
+</script>
 <main>
 <header><small>БОБА И АБОБ</small><h1>Оркестр <strong>на крыльце</strong></h1></header>
 <section>

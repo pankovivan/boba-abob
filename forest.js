@@ -29,7 +29,7 @@
     sound.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H6L12 4V20L6 15H2Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="'+
       (muted ? 'M16 9L22 15M16 15L22 9' : 'M16 8Q20 12 16 16M19 5Q26 12 19 19')+'"/></svg>'+(muted?'Включить':'Звук')
     sound.setAttribute('aria-pressed',!muted)
-    if (!world.open || document.hidden || muted || modal.open) {
+    if (!world.open || document.hidden || muted || modal.open || view === 'activity') {
       stopVoice()
       return music.pause()
     }
@@ -49,7 +49,7 @@
   modal.addEventListener('close',syncAudio)
   document.addEventListener('visibilitychange',syncAudio)
   $('#visit').onclick = () => { world.showModal(); go('forest') }
-  const parents = {room:'forest', story:'shelf', comic:'shelf'}
+  const parents = {activity:'club', room:'forest', story:'shelf', comic:'shelf'}
   function back() {
     if (view === 'forest') world.close()
     else go(parents[view] || 'room')
@@ -118,6 +118,9 @@
       for(const name of ['Боба','Абоб','Фрося','Заяц'])
         button(shortcuts,name,()=>stage.querySelector('[aria-label="'+name+'"]').click())
     } else {
+      spot('Снежный клуб',49,32,29,23,()=>go('club'),
+        '<span class="club-sign"><svg aria-hidden="true"><use href="#snow"/></svg><span>Снежный клуб</span></span>','club-entry')
+      button(shortcuts,'Снежный клуб',()=>go('club'),'club-shortcut')
       spot('Открыть дверь',17,44,21,52,()=>go('forest'))
       friend('Боба',51,72,19,35,'boba')
       friend('Абоб',63,83,12,22,'abob')
@@ -131,19 +134,36 @@
       }
     }
   }
-  function go(id) {
+  function clubMenu(sheet) {
+    sheet.classList.add('room-club')
+    for(const link of document.querySelectorAll('#club .club-links a')) {
+      const title = link.querySelector('h3').textContent
+      const choice = button(sheet,title,()=>go('activity',{url:link.href,title}),'choice')
+      choice.prepend(link.querySelector('img').cloneNode())
+    }
+  }
+  function go(id,app) {
     stop()
     stop = () => {}
     say('')
     view = id
+    world.classList.toggle('playing-club',id==='activity')
     world.style.setProperty('--scene','url(assets/'+(id==='forest'?'forest':'room')+'.webp)')
-    $('#back').textContent = '← '+({forest:'На сайт',room:'В лес',story:'К книгам',comic:'К книгам'}[id]||'В домик')
+    $('#back').textContent = '← '+({forest:'На сайт',room:'В лес',activity:'В клуб',story:'К книгам',comic:'К книгам'}[id]||'В домик')
     $('#back').focus({preventScroll:true})
     if (id==='forest'||id==='room') scene(id==='forest')
+    else if(id==='activity'){
+      const frame=document.createElement('iframe')
+      frame.title=app.title
+      frame.className='club-app'
+      frame.src=app.url+'?from=room'
+      place.replaceChildren(frame)
+    }
     else {
-      const title = {tv:'Смотрим вместе',shelf:'Книжная полка',story:'Фонарик для снежинки',comic:'Чей след?',album:'Раскраски',game:'Лови звёзды!',radio:'Лесное радио'}[id]
+      const title = {club:'Снежный клуб',tv:'Смотрим вместе',shelf:'Книжная полка',story:'Фонарик для снежинки',comic:'Чей след?',album:'Раскраски',game:'Лови звёзды!',radio:'Лесное радио'}[id]
       place.innerHTML = '<div class="sheet"><h2>'+title+'</h2></div>'
       const sheet = place.firstChild
+      if(id==='club') clubMenu(sheet)
       if(id==='tv') for(const e of episodes.filter(playableEpisode)) {
         const b = button(sheet,e.title,()=>{
           if(!e.file&&!e.embed) return window.open(e.watch,'_blank','noopener')
@@ -190,6 +210,17 @@
     world.scrollTop=0
     syncAudio()
   }
+
+  function openRoomLink(){
+    if(location.hash!=='#room' || world.open) return
+    world.showModal()
+    go('room')
+  }
+  window.addEventListener('hashchange',openRoomLink)
+  world.addEventListener('close',()=>{
+    if(location.hash==='#room') history.replaceState(null,'',location.pathname+location.search)
+  })
+  openRoomLink()
 
   function story(sheet) {
     const pages = [
