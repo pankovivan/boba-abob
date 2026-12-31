@@ -159,6 +159,11 @@
       }
       if(id==='shelf') {
         button(sheet,'Сказка «Фонарик для снежинки»',()=>go('story'),'choice')
+        const issue=document.createElement('a')
+        issue.className='choice'
+        issue.href='comic-01.html'
+        issue.textContent='Комикс № 1 «Капуста на взлёте!»'
+        sheet.append(issue)
         button(sheet,'Комикс «Чей след?»',()=>go('comic'),'choice')
       }
       if(id==='story') story(sheet)

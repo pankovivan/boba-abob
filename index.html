@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Боба и Абоб · Сугроб на двоих</title>
 <meta name="description" content="Семейный мультсериал о снеговике Бобе и снежке Абобе. Истории из волшебного леса, герои и серии.">
-<link rel="stylesheet" href="style.css?v=d25e3aae0133e7bd">
+<link rel="stylesheet" href="style.css?v=66a9da447ad5bb78">
 <link rel="stylesheet" href="forest.css?v=eeb6ca2a59ce00c2">
 <link rel="icon" href="assets/abob.webp">
 <body>
@@ -16,7 +16,7 @@
 <header id="top">
 <nav>
 <button class="menu" aria-expanded="false" aria-controls="links">☰ Меню</button>
-<div id="links"><a href="#episodes">Серии</a><a href="#friends">Герои</a><a href="#story">О сериале</a><a href="#family">Родителям</a></div>
+<div id="links"><a href="#episodes">Серии</a><a href="#comic">Комикс</a><a href="#wallpapers">Обои</a><a href="#friends">Герои</a><a href="#story">О сериале</a><a href="#family">Родителям</a></div>
 <button id="favorites"><svg><use href="#heart"/></svg>Избранное</button>
 </nav>
 <div class="scene">
@@ -35,6 +35,40 @@
 <div id="filters"><button aria-pressed="true">Все</button><button aria-pressed="false">Сезон 1</button><button aria-pressed="false">Спецвыпуски</button></div></div>
 <div id="cards" class="grid" aria-live="polite"></div>
 <div id="plans"><h3>В планах</h3><div id="upcoming" class="grid"></div></div>
+</section>
+<section id="comic">
+<h2><svg><use href="#snow"/></svg>Комикс № 1</h2>
+<div class="issue">
+<a href="comic-01.html" aria-label="Открыть комикс «Капуста на взлёте!»"><img loading="lazy" src="assets/comic-01.webp" width="420" height="630" alt="Боба и Абоб. Капуста на взлёте!"></a>
+<div><h3>Капуста на взлёте!</h3>
+<p>Заяц тащил обед в гору, а обед покатился обратно. Успеют ли Боба и Абоб поймать кочан?</p>
+<a class="cta" id="read-issue" href="comic-01.html">Читать комикс →</a>
+<p class="hint">Листайте свайпом, кнопками или стрелками на клавиатуре.</p></div>
+</div>
+</section>
+<section id="wallpapers">
+<h2><svg><use href="#snow"/></svg>Живые обои</h2>
+<div class="porch">
+<div class="demo">
+<button type="button" id="preview-porch" aria-label="Посмотреть анимацию обоев «На крыльце»">
+<img loading="lazy" src="wallpapers/Screens.jpg" alt="Обои на экране блокировки и на рабочем столе телефона">
+<span><svg><use href="#play"/></svg>Посмотреть · 10 с</span>
+</button>
+</div>
+<div class="formats">
+<h3>На крыльце</h3>
+<p>Выберите видео для своего телефона. Все варианты без звука.</p>
+<a download href="wallpapers/Porch-Xiaomi.mp4"><span>Xiaomi, Redmi и POCO<small>1080 × 2400 · 10 с · 7,5 МБ</small></span><b>Скачать ↓</b></a>
+<a download href="wallpapers/Porch-Android.mp4"><span>Android · 20:9<small>720 × 1600 · 10 с · 2,6 МБ</small></span><b>Скачать ↓</b></a>
+<a download href="wallpapers/Porch-16x9.mp4"><span>Android · 16:9<small>720 × 1280 · 10 с · 2,2 МБ</small></span><b>Скачать ↓</b></a>
+<a download href="wallpapers/Porch-LivePhoto-source.mp4"><span>iPhone · для конвертации<small>MP4 → Live Photo · 1080 × 2400 · 3 с · 1,7 МБ</small></span><b>Скачать ↓</b></a>
+</div></div>
+<div class="install">
+<h3>Как установить обои</h3>
+<details><summary>Xiaomi, Redmi и POCO</summary>Откройте видео в «Галерее». Нажмите «Ещё» → «Установить видеообои» → «Применить». Выберите экран. Если файл не подходит, попробуйте вариант Android 20:9. Доступность команды зависит от модели и прошивки.</details>
+<details><summary>Samsung Galaxy и другие телефоны Android</summary>На совместимых Galaxy удерживайте экран блокировки, разблокируйте телефон и выберите «Обои» → «Галерея». Укажите видео и нажмите «Готово». На других устройствах проверьте поддержку видео в настройках обоев.</details>
+<details><summary>iPhone с iOS 17 или новее</summary>Сначала преобразуйте трёхсекундный MP4 в совместимое Live Photo с помощью конвертера. В «Настройках» откройте «Обои» → «Добавить новые обои» → «Фото» → Live Photo. Включите воспроизведение и нажмите «Добавить». Анимация появляется при пробуждении экрана блокировки. Некоторые преобразованные файлы iOS может отклонить.</details>
+</div>
 </section>
 <section id="friends"><h2><svg><use href="#snow"/></svg>Герои</h2>
 <img class="group-picture" style="display:block;width:100%;max-width:900px;height:auto" loading="lazy" src="assets/friends.png" alt="Фрося, Боба, Абоб и Заяц с капустой у домика с синей дверью">
@@ -60,11 +94,11 @@
 <footer>Боба и Абоб · Сугроб на двоих <a href="#top">Наверх ↑</a></footer>
 <dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button aria-label="Закрыть" id="close">×</button></div><div id="screen"></div><a id="fallback" target="_blank" rel="noopener"></a></dialog>
 <script src="episodes.js?v=41d5b97fbdfbf705"></script>
-<script src="app.js?v=ab1fa4a9daa8d62e"></script>
+<script src="app.js?v=bac4f3215674fe70"></script>
 <dialog id="world" aria-label="Волшебный лес">
 <div id="bar"><button id="back"></button><button id="sound"></button></div>
 <div id="place"></div>
 <div id="speech" role="status"></div>
 </dialog>
-<script src="forest.js?v=26e7a9a43c2ebb6c"></script>
+<script src="forest.js?v=05799b53ac27ebbc"></script>
 </body></html>

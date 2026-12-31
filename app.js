@@ -137,3 +137,18 @@ if(!episodes.some(playableEpisode)){
   $('#episodes h2').lastChild.textContent='В планах'
 }
 
+
+$('#preview-porch').onclick=()=>{
+  const preview=document.createElement('video')
+  preview.setAttribute('aria-label','На крыльце · предпросмотр обоев')
+  preview.controls=preview.playsInline=preview.muted=preview.loop=true
+  preview.src='wallpapers/Porch-preview.mp4'
+  $('#preview-porch').replaceWith(preview)
+  preview.focus({preventScroll:true})
+  preview.play().catch(()=>{})
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting) preview.pause()
+    }).observe(preview)
+  }
+}
