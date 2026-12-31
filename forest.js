@@ -154,7 +154,7 @@
         },'choice')
         const img = new Image()
         img.alt = ''
-        img.src = 'assets/'+e.cover+'.webp'
+        img.src = coverPath(e)
         b.prepend(img)
       }
       if(id==='shelf') {

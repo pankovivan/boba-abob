@@ -43,13 +43,13 @@ function render(){
     if(filter===-1 ? !saved.has(e.id) : filter && filter!==e.group) continue
     const card = document.createElement('div')
     card.id = e.id
-    card.className = 'card'
+    card.className = e.group===1 ? 'card season' : 'card'
     const playable = playableEpisode(e)
     const cover = document.createElement(!playable?'div':!e.file&&!e.embed?'a':'button')
     cover.className = 'cover'
     cover.innerHTML = '<img alt=""><span class="tag"></span><span class="time"></span>'
-    if(!playable) cover.querySelector('img').loading='lazy'
-    cover.querySelector('img').src = 'assets/'+e.cover+'.webp'
+    if(!playable || cards.childElementCount>=4) cover.querySelector('img').loading='lazy'
+    cover.querySelector('img').src = coverPath(e)
     cover.querySelector('.tag').textContent = e.label
     if(e.time) cover.querySelector('.time').textContent = e.time
     else cover.querySelector('.time').remove()
@@ -86,6 +86,14 @@ function render(){
     copy.innerHTML='<h3></h3><div></div>'
     copy.firstChild.textContent=e.title
     copy.children[1].textContent=e.text
+    if(e.group===1 && playable){
+      const meta=document.createElement('strong')
+      meta.className='episode-info'
+      meta.textContent=e.label+' · '+e.time
+      cover.querySelector('.tag').remove()
+      cover.querySelector('.time')?.remove()
+      copy.prepend(meta)
+    }
     card.append(cover,fav,copy)
     if(playable) cards.append(card)
     else upcoming.append(card)
