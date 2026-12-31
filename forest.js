@@ -220,13 +220,26 @@
         b.prepend(img)
       }
       if(id==='shelf') {
-        button(sheet,'Сказка «Фонарик для снежинки»',()=>go('story'),'choice')
-        const issue = button(sheet,'Комикс № 1 «Капуста на взлёте!»',()=>go('issue'),'choice issue-choice')
-        const cover = new Image()
-        cover.src = $('#comic .issue img').src
-        cover.alt = ''
-        issue.prepend(cover)
-        button(sheet,'Комикс «Чей след?»',()=>go('comic'),'choice')
+        for(const [id,label,src,title] of [
+          ['story','Сказка «Фонарик для снежинки»','assets/secret.webp','Фонарик для снежинки'],
+          ['issue','Комикс № 1 «Капуста на взлёте!»',$('#comic .issue img').src],
+          ['comic','Комикс «Чей след?»','assets/home.webp','Чей след?']
+        ]){
+          const choice = button(sheet,label,()=>go(id),'choice '+id+'-choice')
+          const cover = document.createElement('span')
+          cover.className = 'book-cover'
+          cover.setAttribute('aria-hidden','true')
+          const art = new Image()
+          art.src = src
+          art.alt = ''
+          cover.append(art)
+          if(title){
+            const caption = document.createElement('span')
+            caption.textContent = title
+            cover.append(caption)
+          }
+          choice.prepend(cover)
+        }
       }
       if(id==='story') story(sheet)
       if(id==='comic') sheet.insertAdjacentHTML('beforeend','<div class="comic">'+[

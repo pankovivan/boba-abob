@@ -97,7 +97,16 @@ html:has(#world[open]){overflow:hidden}
 #world.playing-club #bar{top:max(5px,env(safe-area-inset-top));justify-content:center}
 #world.playing-club #back{background:#ffdf7c;color:#153665;padding:8px 20px;box-shadow:0 2px #d79a34}
 #world.playing-club #place{margin:0;display:block;height:100%;padding:max(56px,calc(env(safe-area-inset-top) + 56px)) 0 0}
-.issue-choice img{width:clamp(56px,10vmin,94px);aspect-ratio:2/3;border-radius:6px;box-shadow:0 3px 6px #62341655}
+.book-cover{flex:none;position:relative;width:clamp(56px,10vmin,94px);aspect-ratio:2/3;overflow:hidden;border-radius:4px 7px 7px 4px;box-shadow:0 3px 6px #62341655;container-type:inline-size;background:#17386a}
+.book-cover img{display:block;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.book-cover:after{content:"";position:absolute;inset:0;box-shadow:inset 2px 0 2px #16112680,inset 4px 0 1px #ffffff40}
+.book-cover span{position:absolute;inset:0 0 auto;padding:9% 4% 20%;background:linear-gradient(#281336f5 30%,transparent);text-align:center;text-shadow:0 1px 2px #281336;color:#ffe795;font-size:17cqw;font-weight:1000;line-height:1.02}
+.comic-choice img{object-position:57% center}
+.comic-choice .book-cover span{font-size:26cqw;color:#fff;background:linear-gradient(#102c79 15%,#112861bb 60%,transparent)}
+@media(max-height:450px) and (orientation:landscape){
+ .book-cover{width:42px}
+ .sheet .choice:has(.book-cover){padding:5px 12px}
+}
 #world.reading-issue{overflow:hidden}
 #world.reading-issue #bar,#world.reading-issue:before{display:none}
 #world.reading-issue #place{margin:0;display:block;height:100%;padding:0}
