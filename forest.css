@@ -82,7 +82,14 @@ html:has(#world[open]){overflow:hidden}
 .club-sign{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:22px;background:#104885;color:#fff6d9;border:2px solid #ffe399;box-shadow:0 4px 0 #753714,0 6px 12px #301c34aa;white-space:nowrap;font-size:clamp(14px,1.65vw,24px);line-height:1.15;font-weight:1000}
 .club-sign svg{color:#ffdd65;width:1.3em;height:1.3em}
 #world .club-entry:hover .club-sign{background:#2064a5}
-#world .club-shortcut{grid-column:1/-1;background:#ffdc66}
+#world .club-shortcut,#world .porch-shortcut{background:#ffdc66}
+.room{container-type:inline-size}
+.picture span{position:absolute;width:7.6cqw;height:100%;background:#ffd780 url(assets/door.webp) center/cover;border:.48cqw ridge #d98231;border-radius:.35cqw;box-shadow:inset 0 0 0 .19cqw #ffe192,0 0 0 .18cqw #71320e,0 .42cqw .55cqw #401502aa;transform:rotate(3deg)}
+.picture.pin:after{position:absolute;bottom:0;right:5%}
+#place:has(.room-wallpapers){padding:76px 0 24px;grid-template-columns:minmax(0,1fr)}
+.room-wallpapers{width:min(94%,1080px);color:#153665;background:#f5faff;border-radius:26px;padding:clamp(10px,2vw,24px);font-size:clamp(16px,1.65vw,18px)}
+.room-wallpapers h2{margin:6px 0 20px;justify-content:center}
+.room-wallpapers .install{padding:0 6px 10px}
 .room-club .choice img{width:min(29%,130px)}
 .room-club .choice{line-height:1.2}
 #world.playing-club{background:#112f5b;overflow:hidden}

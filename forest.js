@@ -49,6 +49,10 @@
   modal.addEventListener('close',syncAudio)
   document.addEventListener('visibilitychange',syncAudio)
   $('#visit').onclick = () => { world.showModal(); go('forest') }
+  const wallpaperPanel = $('#wallpapers').cloneNode(true)
+  wallpaperPanel.removeAttribute('id')
+  wallpaperPanel.querySelector('button').removeAttribute('id')
+  wallpaperPanel.className = 'room-wallpapers'
   const parents = {activity:'club', room:'forest', story:'shelf', comic:'shelf'}
   function back() {
     if (view === 'forest') world.close()
@@ -121,6 +125,10 @@
       spot('Снежный клуб',49,32,29,23,()=>go('club'),
         '<span class="club-sign"><svg aria-hidden="true"><use href="#snow"/></svg><span>Снежный клуб</span></span>','club-entry')
       button(shortcuts,'Снежный клуб',()=>go('club'),'club-shortcut')
+      const showPorch = () => go('wallpapers')
+      const picture = spot('Живые обои «На крыльце»',71.7,30,8,21,showPorch,'<span></span>','picture pin')
+      picture.title = 'Посмотреть и скачать живые обои'
+      button(shortcuts,'Живые обои',showPorch,'porch-shortcut')
       spot('Открыть дверь',17,44,21,52,()=>go('forest'))
       friend('Боба',51,72,19,35,'boba')
       friend('Абоб',63,83,12,22,'abob')
@@ -152,6 +160,19 @@
     $('#back').textContent = '← '+({forest:'На сайт',room:'В лес',activity:'В клуб',story:'К книгам',comic:'К книгам'}[id]||'В домик')
     $('#back').focus({preventScroll:true})
     if (id==='forest'||id==='room') scene(id==='forest')
+    else if(id==='wallpapers'){
+      const panel = wallpaperPanel.cloneNode(true)
+      panel.querySelector('.demo button').onclick = playPorch
+      place.replaceChildren(panel)
+      stop = () => {
+        const video = panel.querySelector('video')
+        if(video){
+          video.pause()
+          video.removeAttribute('src')
+          video.load()
+        }
+      }
+    }
     else if(id==='activity'){
       const frame=document.createElement('iframe')
       frame.title=app.title
